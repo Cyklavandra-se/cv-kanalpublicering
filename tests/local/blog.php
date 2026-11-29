@@ -33,3 +33,8 @@ echo 'mejl: adressklass ' . ( false !== strpos( $mail, 'class="cvkp-address"' ) 
 	. ', Apple ' . ( false !== strpos( $mail, 'x-apple-data-detectors' ) ? 'ja' : 'NEJ' )
 	. ', body id ' . ( false !== strpos( $mail, '<body id="body"' ) ? 'ja' : 'NEJ' )
 	. ', ingen egen länk på adressen ' . ( preg_match( '/<span class="cvkp-address"[^>]*>(?:(?!<\/span>).)*<a /s', $mail ) ? 'NEJ' : 'ja' ) . "\n";
+
+// Resebilderna i mejlet har rundade hörn som på sajten (10 px).
+$trip_page = get_posts( array( 'post_type' => 'page', 'numberposts' => 1, 'meta_key' => '_thumbnail_id' ) );
+$mail = CVKP_Email_Renderer::render( array_merge( CVKP_Mailing::defaults(), array( 'heading' => 'X', 'trips' => array( array( 'id' => $trip_page[0]->ID, 'text' => 'Text.' ) ) ) ) );
+echo 'mejl: rundade hörn på resebilden ' . ( preg_match( '/<img [^>]*width="640"[^>]*border-radius:10px/', $mail ) ? 'ja' : 'NEJ' ) . "\n";

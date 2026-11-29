@@ -107,7 +107,7 @@ $address = array_filter( array_map( 'trim', explode( "\n", (string) $s['address'
   <!-- RESA: <?php echo esc_html( $trip['data']['title'] ); ?> -->
       <?php if ( $trip['data']['image_full'] ) : ?>
   <tr><td style="padding:22px 0 0 0;">
-    <img src="<?php echo esc_url( $trip['data']['image_full'] ); ?>" width="640" alt="<?php echo esc_attr( $trip['data']['title'] ); ?>" style="width:100%;max-width:640px;height:auto;">
+    <img src="<?php echo esc_url( $trip['data']['image_full'] ); ?>" width="640" alt="<?php echo esc_attr( $trip['data']['title'] ); ?>" style="display:block;width:100%;max-width:640px;height:auto;border:0;border-radius:10px;">
   </td></tr>
       <?php endif; ?>
   <tr><td class="pad" style="padding-top:16px;padding-bottom:8px;<?php echo esc_attr( $pad ); ?>font-family:<?php echo esc_attr( $font ); ?>;">
