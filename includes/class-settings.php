@@ -60,7 +60,7 @@ class CVKP_Settings {
 			'reply_to'          => 'nyhetsbrev@cyklavandra.se',
 			'logo_url'          => 'https://mcusercontent.com/53aa8a6b777985242e4edb03b/images/5de13cd2-4e87-64e5-70b5-28b6d39c3919.png',
 			'company_name'      => 'Cyklavandra Sverige AB',
-			'address'           => "Kvarnvägen 3A\nUmeå 903 20\nSweden",
+			'address'           => "Kvarnvägen 3A\n90320 Umeå\nSweden",
 			'greeting'          => 'Soliga hälsningar från Anders, Ingrid, Sarah och Pär',
 			'ps'                => 'PS! Följ oss också gärna på <a href="https://www.facebook.com/cyklavandra/">Facebook</a> och <a href="https://www.instagram.com/cyklavandra.se/">Instagram</a>!',
 			'button_text'       => 'Läs mer på vår hemsida',

@@ -25,7 +25,8 @@ class CVKP_Instagram_Images {
 	const WIDTH = 1080;
 
 	/**
-	 * Bilder att välja mellan för en resa: utvald bild först, sedan bilderna i sidtexten.
+	 * Bilder att välja mellan för en resa: bilderna i sidtexten. Den utvalda bilden
+	 * (oftast 1200×630 i lägre kvalitet) är bara med om sidtexten saknar bilder.
 	 *
 	 * @return int[] Bilagornas ID.
 	 */
@@ -36,9 +37,6 @@ class CVKP_Instagram_Images {
 		}
 		$ids   = array();
 		$thumb = (int) get_post_thumbnail_id( $post );
-		if ( $thumb ) {
-			$ids[] = $thumb;
-		}
 
 		$content = (string) $post->post_content;
 		// Klassisk editor och Gutenberg: class="wp-image-123". Avada: image_id="123|full".
@@ -59,12 +57,15 @@ class CVKP_Instagram_Images {
 
 		$out = array();
 		foreach ( array_unique( $ids ) as $id ) {
-			if ( $id && wp_attachment_is_image( $id ) ) {
+			if ( $id && $id !== $thumb && wp_attachment_is_image( $id ) ) {
 				$out[] = $id;
 			}
 			if ( count( $out ) >= $limit ) {
 				break;
 			}
+		}
+		if ( ! $out && $thumb && wp_attachment_is_image( $thumb ) ) {
+			$out[] = $thumb;
 		}
 		return $out;
 	}
