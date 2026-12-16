@@ -284,7 +284,11 @@ class CVKP_Social {
 			if ( isset( $row['ig'] ) && '0' === (string) $row['ig'] ) {
 				continue;
 			}
-			$attachment = ! empty( $row['ig_image'] ) ? (int) $row['ig_image'] : (int) get_post_thumbnail_id( (int) $row['id'] );
+			$attachment = (int) ( isset( $row['ig_image'] ) ? $row['ig_image'] : 0 );
+			if ( ! $attachment ) {
+				$first      = CVKP_Instagram_Images::candidates( (int) $row['id'], 1 );
+				$attachment = $first ? (int) $first[0] : 0;
+			}
 			if ( ! $attachment ) {
 				$errors[] = get_the_title( (int) $row['id'] ) . ' saknar bild';
 				continue;

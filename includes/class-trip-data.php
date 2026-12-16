@@ -16,7 +16,11 @@ class CVKP_Trip_Data {
 	const META_LABEL   = '_cvkp_label';
 
 	/** Taggar som markerar att en sida är en resa. */
-	const TRIP_TAGS = array( 'cykla', 'vandra' );
+	/**
+	 * En sida är en resa om den har någon av de här taggarna. Guidade resor som
+	 * Galapagos har bara guidad och en nivå (hike1), inte vandra.
+	 */
+	const TRIP_TAGS = array( 'cykla', 'vandra', 'guidad', 'sjalvguidad', 'bike1', 'bike2', 'bike3', 'bike4', 'hike1', 'hike2', 'hike3', 'hike4' );
 
 	/**
 	 * Alla publicerade resesidor, sorterade efter titel.
@@ -128,6 +132,15 @@ class CVKP_Trip_Data {
 		}
 		if ( in_array( 'vandra', $tags, true ) ) {
 			return 'Vandring';
+		}
+		// Utan cykla/vandra: gå på nivåtaggen.
+		foreach ( $tags as $slug ) {
+			if ( preg_match( '/^bike[1-4]$/', $slug ) ) {
+				return 'Cykling';
+			}
+			if ( preg_match( '/^hike[1-4]$/', $slug ) ) {
+				return 'Vandring';
+			}
 		}
 		return '';
 	}
