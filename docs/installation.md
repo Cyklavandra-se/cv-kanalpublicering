@@ -37,7 +37,7 @@ Om testet misslyckas:
 Under **Cykla&Vandra → Kanalpublicering → Inställningar**:
 
 - Avsändarnamn **Cykla & Vandra**, avsändare **nyhetsbrev@cyklavandra.se**. Adressen måste vara verifierad i Mailchimp, och domänen bör vara autentiserad under Website → Domains.
-- Loggan och adressen i footern.
+- Loggan och adressen i footern (postnumret före orten: `90320 Umeå`).
 - Välj **Kategori för blogginlägg**.
 
 ## 5. Första testutskicket
