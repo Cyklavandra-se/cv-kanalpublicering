@@ -10,7 +10,7 @@ Användare: Pär (admin) och Sarah (Redaktör). Verktyget kräver `edit_others_p
 
 ## Status (december 2026)
 
-- **I drift på cyklavandra.se** sedan 0.4.1 (2026-11-23). Senaste release är **v0.5.9** (2026-11-29, PR #14); 0.5.10 ligger på arbetsgrenen. Uppdateringar sker via GitHub-releaser under Tillägg.
+- **I drift på cyklavandra.se** sedan 0.4.1 (2026-11-23). Senaste release är **v0.5.10** (2026-12-16, PR #15). Uppdateringar sker via GitHub-releaser under Tillägg.
 - **Mailchimp och blogg fungerar på riktigt**: kampanjutkast och testmejl är kontrollerade i Gmail (även på mobilen), och blogginlägget publiceras med knappen i statusrutan (0.5.7). Claude-rutan används med nyckeln från AI-sök.
 - **Facebook och Instagram** (fas 2, 0.2.0) är bara testade lokalt med mockad Graph API. **Meta-appen är inte skapad än**, och det är inte kontrollerat att @cyklavandra.se är ett professionellt konto kopplat till FB-sidan (docs/meta-installation.md). Pärs Facebook-konto är admin för sidan; alternativ A (Graph API Explorer) är rekommenderat.
 - Instagram har varit inaktivt sedan juli 2026. Bion har cyklavandra.se och linktr.ee/cyklavandra.se. Där ska en fast länk **Aktuellt → https://cyklavandra.se/aktuellt** in (görs för hand).

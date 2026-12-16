@@ -3,7 +3,7 @@
 WordPress-tillägg för cyklavandra.se: skriv ett utskick en gång och skapa utkast i flera kanaler.
 
 - **Nyhetsbrev** – utkast direkt i Mailchimp, med logga, rabattkodsruta, resor med bild och "Läs mer" och den vanliga footern.
-- **Blogginlägg** – utkast på cyklavandra.se med samma innehåll och resans bild som utvald bild.
+- **Blogginlägg** – utkast på cyklavandra.se med samma innehåll och den första resans bild som utvald bild (den visas inte överst i inlägget, där den annars skulle synas två gånger). Kan publiceras med knappen **Publicera blogginlägget**.
 - **Facebook** – länkinlägg till blogginlägget. Schemaläggs hos Meta när någon har godkänt det.
 - **Instagram** – karusell med resornas bilder (beskurna till 4:5) och en personlig bildtext med 3–5 hashtaggar. Publiceras vid den tid någon har godkänt.
 - **/aktuellt** – fast adress som alltid leder till senast publicerade blogginlägget från ett utskick. Läggs i Linktree och Instagram-bion en gång för alla.
@@ -34,7 +34,7 @@ Kortversion:
 1. **Cykla&Vandra → Kanalpublicering → Nytt utskick.** Ge det ett internt namn.
    - **Snabbast:** fyll gärna i rabattkod och vem som hälsar på Instagram, klistra in länkar till resorna i rutan **Claude – fyll i utskicket** under namnet och klicka **Fyll i utskicket** (knappen fungerar först när utskicket har ett namn). Resorna läggs till med de två första styckena från resesidan som text, och Claude skriver ingress (om ni inte skriver en själva), ämnesrad, förhandstext, rubriker, blogg-utdrag och texterna till Facebook och Instagram. Bara tomma fält fylls i, och de markeras med grönt. Läs igenom, justera och gå vidare som vanligt.
 2. Fyll i ämnesrad, förhandstext, rubrik, inledning och eventuell rabattkod.
-3. Under **Resor**: välj resa och klicka **Lägg till resa**. Bild, länk, typ och antal dagar hämtas från resesidan, och resans beskrivning läggs in som starttext. Skriv om texten, ändra rubrik eller etikett vid behov och sortera med pilarna. "Läs mer" läggs till automatiskt. Välj också bild för Instagram, eller ta bort resan från Instagram.
+3. Under **Resor**: välj resa och klicka **Lägg till resa**. Bild, länk, typ och antal dagar hämtas från resesidan, och resans beskrivning läggs in som starttext. Skriv om texten, ändra rubrik eller etikett vid behov och sortera med pilarna. "Läs mer" läggs till automatiskt. Välj också bild för Instagram, eller ta bort resan från Instagram. Valen är fotona i resans sidtext. Den utvalda bilden (1200×630) visas bara om sidan saknar egna foton.
 4. **Förhandsgranska nyhetsbrevet** visar mejlet direkt, även osparade ändringar.
 5. Bocka i kanaler och klicka **Spara och skapa utkast**. Klickar du igen uppdateras samma utkast – det blir inga dubbletter. Facebook- och Instagram-texterna fylls med förslag som du skriver om.
 6. Öppna utkastet i Mailchimp, skicka ett test och skicka. Granska blogginlägget (länken i Status) och publicera det med knappen **Publicera blogginlägget** i rutan Kanaler, eller direkt i WordPress.
@@ -57,7 +57,7 @@ Användare som får redigera andras inlägg (Redaktör och Administratör) kan s
 ## Teknik
 
 - Utskick är en egen innehållstyp (`cvkp_utskick`). Fälten sparas i `_cvkp_data`, Mailchimp-kampanjens id i `_cvkp_mailchimp` och blogginläggets id i `_cvkp_blog_post_id`.
-- Resor är sidor taggade `cykla` eller `vandra`. Typ kommer från de taggarna, nivå från `bike1`–`bike4` och `hike1`–`hike4`.
+- Resor är sidor med någon av taggarna `cykla`, `vandra`, `guidad`, `sjalvguidad` eller en nivå (`bike1`–`bike4`, `hike1`–`hike4`). Guidade resor som Galapagos har ofta bara `guidad` och en nivå. Typen kommer från `cykla`/`vandra`, annars från nivån (`bike` = Cykling, `hike` = Vandring). Översiktssidor utan taggar kommer inte med. Saknas en resa i listan: ge sidan någon av taggarna.
 - Resefakta sparas som `_cvkp_days`, `_cvkp_nights`, `_cvkp_country` och `_cvkp_label` och syns i REST API:t (t.ex. för AI-sökningen).
 - Mejlmallen finns i `templates/email.php` (640 px, inline-stilar, Mailchimps footer-taggar).
 - Facebook och Instagram: `includes/class-meta.php` (Graph API), `class-social.php` (förslag, utkast, schemaläggning) och `class-instagram-images.php` (beskurna JPEG-kopior i `uploads/cvkp-instagram/`). Status sparas i `_cvkp_facebook` och `_cvkp_instagram`. Instagram publiceras via WP-Cron-händelsen `cvkp_instagram_publish`.

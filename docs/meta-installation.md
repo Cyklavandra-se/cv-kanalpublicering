@@ -62,7 +62,7 @@ Om testet säger att inget Instagram-konto är kopplat, gå tillbaka till steg 1
 ## 6. Första riktiga inlägget
 
 1. Skapa ett utskick med **Facebook** och **Instagram** valda och klicka **Spara och skapa utkast**.
-2. Under **Resor** väljer du bild per resa för Instagram. Resesidornas egna foton blir oftast bättre än de breda utvalda bilderna.
+2. Under **Resor** väljer du bild per resa för Instagram bland fotona i resans sidtext. Den breda utvalda bilden visas bara om sidan saknar egna foton.
 3. Skriv om texterna i rutan **Facebook och Instagram**.
 4. Publicera blogginlägget, välj tid och klicka **Schemalägg** för respektive kanal.
 5. Kontrollera Facebook-inlägget i Meta Business Suite → Planerare.
