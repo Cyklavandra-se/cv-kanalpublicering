@@ -26,7 +26,7 @@ if ( ! $wachau ) {
 	wp_set_post_tags( $wid, array( 'vandra', 'hike2' ) );
 	$wachau = get_post( $wid );
 }
-echo "== Wachau (två stycken, ingen bildadress)\n" . CVKP_Claude::first_paragraphs( $wachau->ID ) . "\n";
+echo "== Wachau (första stycket, ingen bildadress)\n" . CVKP_Claude::first_paragraphs( $wachau->ID ) . "\n";
 $d   = CVKP_Trip_Data::get( $wachau->ID );
 $row = CVKP_Email_Renderer::trip_row( array( 'id' => $wachau->ID ), $d );
 echo "== Etikett: data='{$d['label']}' visas='{$row['label']}'\n";

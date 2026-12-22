@@ -90,7 +90,7 @@ class CVKP_Claude {
 		<div id="cvkp-claude" class="postbox cvkp-claude">
 			<div class="postbox-header"><h2>Claude – fyll i utskicket</h2></div>
 			<div class="inside">
-				<p class="description">Klistra in länkar till resorna ni vill lyfta fram, en per rad. Varje resa läggs till under Resor med de två första styckena från resesidan som text. Claude skriver sedan ingress (om ni inte skriver en själva), ämnesrad, förhandstext, rubriker, blogg-utdrag och texterna till Facebook och Instagram. <strong>Bara tomma fält fylls i</strong> – det som redan står ändras inte, och rabattkoden skriver ni själva. Fyll gärna i rabattkod och vem som hälsar på Instagram först, så kommer de med i texterna.</p>
+				<p class="description">Klistra in länkar till resorna ni vill lyfta fram, en per rad. Varje resa läggs till under Resor med första stycket från resesidan som text. Claude skriver sedan ingress (om ni inte skriver en själva), ämnesrad, förhandstext, rubriker, blogg-utdrag och texterna till Facebook och Instagram. <strong>Bara tomma fält fylls i</strong> – det som redan står ändras inte, och rabattkoden skriver ni själva. Fyll gärna i rabattkod och vem som hälsar på Instagram först, så kommer de med i texterna.</p>
 				<div class="cvkp-cols">
 					<p class="cvkp-field">
 						<label for="cvkp-claude-intro"><strong>Ingress (valfri)</strong></label>
@@ -188,7 +188,7 @@ class CVKP_Claude {
 				$warnings[] = 'Hittade ingen sida för ' . $url;
 				continue;
 			}
-			$text = self::first_paragraphs( $id, 2 );
+			$text = self::first_paragraphs( $id, 1 );
 			if ( '' === $text ) {
 				$warnings[] = 'Hittade ingen text på ' . get_the_title( $id ) . ' – fyll i texten själv';
 			}
@@ -252,13 +252,13 @@ class CVKP_Claude {
 	const MEDIA_SHORTCODES = 'fusion_imageframe|fusion_image|fusion_gallery_image|fusion_gallery|fusion_image_before_after|fusion_images|fusion_youtube|fusion_vimeo|fusion_video|fusion_map|fusion_code|fusion_slide|fusion_slider|fusion_post_slider';
 
 	/**
-	 * De första riktiga styckena i sidtexten (standard två), med en tom rad emellan.
+	 * De första riktiga styckena i sidtexten (standard ett), med en tom rad emellan.
 	 *
 	 * Avadas bild- och videokortkoder tas bort med sitt innehåll (det är bildadresser),
 	 * övriga kortkoder blir styckebrytningar. Korta stycken (rubriker, "ca 63 km") och
 	 * stycken som bara är en adress hoppas över.
 	 */
-	public static function first_paragraphs( $post_id, $count = 2 ) {
+	public static function first_paragraphs( $post_id, $count = 1 ) {
 		$post = get_post( $post_id );
 		if ( ! $post ) {
 			return '';
