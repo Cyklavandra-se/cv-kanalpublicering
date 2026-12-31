@@ -103,14 +103,18 @@ $address = array_filter( array_map( 'trim', explode( "\n", (string) $s['address'
     <?php echo $r::rich( $m['trips_intro'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
   </td></tr>
 
-    <?php foreach ( $trips as $trip ) : ?>
+    <?php foreach ( array_values( $trips ) as $i => $trip ) : ?>
+      <?php
+      // Varannan resa på ljusgrå bakgrund, så att det syns vilken bild som hör till vilken text.
+      $trip_bg = ( 1 === $i % 2 ) ? '#F5F5F5' : '#FFFFFF';
+      ?>
   <!-- RESA: <?php echo esc_html( $trip['data']['title'] ); ?> -->
       <?php if ( $trip['data']['image_full'] ) : ?>
-  <tr><td style="padding:22px 0 0 0;">
+  <tr><td bgcolor="<?php echo esc_attr( $trip_bg ); ?>" style="padding:22px 0 0 0;background:<?php echo esc_attr( $trip_bg ); ?>;">
     <img src="<?php echo esc_url( $trip['data']['image_full'] ); ?>" width="640" alt="<?php echo esc_attr( $trip['data']['title'] ); ?>" style="display:block;width:100%;max-width:640px;height:auto;border:0;border-radius:10px;">
   </td></tr>
       <?php endif; ?>
-  <tr><td class="pad" style="padding-top:16px;padding-bottom:8px;<?php echo esc_attr( $pad ); ?>font-family:<?php echo esc_attr( $font ); ?>;">
+  <tr><td class="pad" bgcolor="<?php echo esc_attr( $trip_bg ); ?>" style="padding-top:16px;padding-bottom:12px;<?php echo esc_attr( $pad ); ?>font-family:<?php echo esc_attr( $font ); ?>;background:<?php echo esc_attr( $trip_bg ); ?>;">
       <?php if ( '' !== trim( $trip['label'] ) ) : ?>
     <p style="<?php echo esc_attr( $eyebrow ); ?>"><?php echo esc_html( $trip['label'] ); ?></p>
       <?php endif; ?>
